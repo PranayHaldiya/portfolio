@@ -1,15 +1,15 @@
 import { type Tech, type TechKey, tech } from '@/config/tech';
 import { cn } from '@/lib/utils';
 
-// Near-black brand colors would vanish in dark mode, so draw those in the
-// text color instead.
+// Near-black brand colors would vanish in dark mode and near-white ones (like
+// Drizzle and Better Auth) in light mode, so draw those in the text color.
 function brandFill(hex: string) {
   const [r, g, b] = [0, 2, 4].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.06 ? 'currentColor' : `#${hex}`;
+  return luminance < 0.06 || luminance > 0.75 ? 'currentColor' : `#${hex}`;
 }
 
 export function TechGlyph({
