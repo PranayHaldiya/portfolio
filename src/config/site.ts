@@ -30,11 +30,11 @@ export const bio: BioPart[][] = [
     ', one URL that connects Claude, ChatGPT, Cursor and Codex to 700+ apps, and on the open-source integration SDK behind it.',
   ],
   [
-    'I build web and mobile apps, backends, AI agents, and Web3 apps on ',
+    'I build web and mobile apps, backends and AI agents, and Web3 on ',
     { tech: 'evm', label: 'EVM chains' },
     ' and ',
     { tech: 'solana' },
-    '.',
+    ' too.',
   ],
   [
     'I’m not tied to one language. I’ve worked in ',
