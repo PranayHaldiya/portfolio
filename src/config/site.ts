@@ -13,9 +13,9 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'http://localhost:3000'),
   avatar: '/avatar.png',
-  status: 'Open to remote roles',
+  status: 'Now at Corsair (YC W25)',
   description:
-    'Full-stack software engineer in Jaipur, India: web and mobile apps, backends, AI agents and Web3 on EVM chains and Solana, in TypeScript, Python, Rust or whatever the codebase uses. Built Roger Ads and an iMessage agent with 630+ users at Roger (YC S24). Open to remote roles.',
+    'Software engineer at Corsair (YC W25), working on its MCP gateway and open-source integration SDK. Full-stack, AI agents and Web3, in TypeScript, Python, Rust or whatever the codebase uses. Previously built Roger Ads and an iMessage agent with 630+ users at Roger (YC S24). Based in Jaipur, India.',
   githubUsername: 'PranayHaldiya',
   resume: '/resume.pdf',
 };
@@ -25,11 +25,16 @@ export type BioPart = string | { tech: TechKey; label?: string };
 
 export const bio: BioPart[][] = [
   [
-    'I’m a full-stack software engineer. I build web and mobile apps, backends, AI agents, and Web3 apps on ',
+    'I’m a full-stack software engineer at Corsair (YC W25). I work on its ',
+    { tech: 'mcp', label: 'MCP gateway' },
+    ', one URL that connects Claude, ChatGPT, Cursor and Codex to 700+ apps, and on the open-source integration SDK behind it.',
+  ],
+  [
+    'I build web and mobile apps, backends and AI agents, and Web3 on ',
     { tech: 'evm', label: 'EVM chains' },
     ' and ',
     { tech: 'solana' },
-    '.',
+    ' too.',
   ],
   [
     'I’m not tied to one language. I’ve worked in ',
@@ -47,10 +52,7 @@ export const bio: BioPart[][] = [
     ' I pick up whatever the codebase uses, Go included.',
   ],
   [
-    'At Roger (YC S24) I built Roger Ads, which turns a company’s website into ads and launches them on Meta, and an iMessage agent that reached 630+ users. Before that I shipped 10+ Web3 dApps and AI platforms at Metaverse Ventures.',
-  ],
-  [
-    'Open to remote software engineering roles: full-stack, backend, AI or Web3.',
+    'Before Corsair, at Roger (YC S24), I built Roger Ads, which turns a company’s website into ads and launches them on Meta, and an iMessage agent that reached 630+ users. And at Metaverse Ventures I shipped 10+ Web3 dApps and AI platforms.',
   ],
 ];
 
@@ -78,6 +80,42 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  {
+    company: 'Corsair',
+    logo: '/logos/corsair.png',
+    companyNote: 'YC W25',
+    href: 'https://corsair.dev',
+    role: 'Software Engineer',
+    start: 'Oct 2026',
+    end: 'Present',
+    location: 'Remote',
+    points: [
+      'Work on the Corsair MCP gateway, one URL that connects Claude, ChatGPT, Cursor and Codex to 700+ apps. I added the shared mcp.corsair.dev address, moved the server to MCP SDK v2 and the 2026-07-28 protocol, made long jobs run as MCP tasks, and let people connect an app without leaving their agent.',
+      'Wrote 21 new plugins for the open-source SDK (15K+ GitHub stars), including AWS (21 services, 2,649 operations), Kernel, Tailscale, fal and ElevenLabs, and rebuilt the Cloudflare plugin to cover its full v4 API (3,352 operations). In the SDK core I added PKCE for plugin OAuth and one format for files going in and out.',
+      'Took Corsair through Google’s OAuth verification, including the CASA security assessment, so anyone can connect Gmail, Drive, Calendar, Docs and Sheets with Corsair’s own Google app.',
+      'Built agent signup: an AI agent makes its own Corsair account with one HTTP call, and its person claims it later by email.',
+      'Built pay-per-call billing: credits, per-unit prices, refunds for failed calls, and the Pro plan.',
+      'Automated npm releases for the 700+ package monorepo. Each merge publishes only the packages it changed, updates the catalog and writes the changelog. I also split CI into shards by package.',
+      'Built corsair.dev’s current homepage and integration pages, and got Corsair listed as a plugin in ChatGPT, Hermes Agent and ClawHub.',
+    ],
+    stack: [
+      'typescript',
+      'nextjs',
+      'mcp',
+      'trpc',
+      'drizzle',
+      'postgresql',
+      'betterAuth',
+      'stripe',
+      'aws',
+      'cloudflare',
+      'flyio',
+      'vercel',
+      'turborepo',
+      'githubActions',
+      'posthog',
+    ],
+  },
   {
     company: 'Roger AI',
     logo: '/logos/roger.jpg',
@@ -209,6 +247,7 @@ export const stack: { group: string; items: TechKey[] }[] = [
       'redis',
       'postgresql',
       'prisma',
+      'drizzle',
       'mongodb',
     ],
   },
@@ -239,6 +278,7 @@ export const stack: { group: string; items: TechKey[] }[] = [
       'kubernetes',
       'aws',
       'vercel',
+      'flyio',
       'cloudflareWorkers',
       'githubActions',
       'grafana',
